@@ -20,12 +20,9 @@ export interface HeatData {
 }
 
 const PAGES = [
-  { path: "/growth-team", label: "Angle B: VSL (/growth-team)" },
-  { path: "/growth-team-tsl", label: "Angle B: TSL (/growth-team-tsl)" },
-  { path: "/", label: "Angle A: VSL (/)" },
-  { path: "/lp2", label: "Angle A: TSL (/lp2)" },
-  { path: "/free-audit", label: "Angle A: Clean Audit (/free-audit)" },
-  { path: "/free-audit2", label: "Angle B: Clean Audit (/free-audit2)" },
+  { path: "/free-audit", label: "English page (/free-audit)" },
+  { path: "/", label: "English page, root (/)" },
+  { path: "/free-audit-br", label: "Portuguese page (/free-audit-br)" },
   { path: "/onboarding", label: "Client Onboarding (/onboarding)" },
 ];
 

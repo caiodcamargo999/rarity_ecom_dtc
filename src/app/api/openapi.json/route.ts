@@ -70,7 +70,7 @@ export async function GET() {
                       },
                       pagesPerformance: {
                         type: "array",
-                        description: "Breakdown of metrics per landing page path (/growth-team, /lp2, etc.)",
+                        description: "Breakdown of metrics per landing page path (/free-audit, /free-audit-br)",
                         items: {
                           type: "object",
                           properties: {

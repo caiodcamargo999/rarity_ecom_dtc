@@ -23,7 +23,7 @@ const MCP_TOOLS = [
   {
     name: "get_landing_pages_performance",
     description:
-      "Granular route-by-route performance across all landing pages (/growth-team, /lp2, /free-audit, etc.) including views, unique visitors, dwell duration, average scroll depth, CTA clicks, video plays, leads, and conversion rates.",
+      "Granular route-by-route performance across all landing pages (/free-audit, /free-audit-br) including views, unique visitors, dwell duration, average scroll depth, CTA clicks, video plays, leads, and conversion rates.",
     inputSchema: {
       type: "object",
       properties: {

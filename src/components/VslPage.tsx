@@ -1,16 +1,11 @@
 "use client";
 
-import { useState } from "react";
 import Header from "@/components/Header";
-import HeroSection from "@/components/HeroSection";
-import ProblemSection from "@/components/ProblemSection";
-import ThreeLeversSection from "@/components/ThreeLeversSection";
 import CaseStudiesSection from "@/components/CaseStudiesSection";
 import CreativeShowcaseSection from "@/components/CreativeShowcaseSection";
-import AuditProcessSection from "@/components/AuditProcessSection";
+import { ScaleHero, ScaleProblem, ScaleEngine, ScaleProcess, ScaleFaq } from "@/components/scale/ScaleNarrative";
 import Footer from "@/components/Footer";
 import BookingSection, { scrollToBooking } from "@/components/BookingSection";
-import VideoModal from "@/components/VideoModal";
 import { pauseAllVturbVideos } from "@/components/VturbPlayer";
 
 interface VslPageProps {
@@ -18,38 +13,22 @@ interface VslPageProps {
 }
 
 export default function VslPage({ headlineVariant = "default" }: VslPageProps) {
-  const [isVideoModalOpen, setIsVideoModalOpen] = useState(false);
-
   const handleOpenAudit = () => {
     pauseAllVturbVideos();
-    setIsVideoModalOpen(false);
     scrollToBooking();
   };
 
-  const handleOpenVideo = () => setIsVideoModalOpen(true);
-  const handleCloseVideo = () => setIsVideoModalOpen(false);
 
   return (
     <main className="min-h-screen rarity-bg relative selection:bg-[#D80064] selection:text-white">
       {/* Top Navigation Bar */}
       <Header />
 
-      {/* Hero Section with VTurb Video & CTA Button */}
-      <HeroSection
-        onOpenAudit={handleOpenAudit}
-        onOpenVideo={handleOpenVideo}
-        isCtaVisible={true}
-        headlineVariant={headlineVariant}
-      />
+      <ScaleHero onOpenAudit={handleOpenAudit} lang="en" videoPlaceholder angle={headlineVariant === "growth-team" ? "team" : "bank"} />
 
-      {/* The Problem Section */}
-      <ProblemSection
-        onOpenAudit={handleOpenAudit}
-        isCtaVisible={true}
-      />
+      <ScaleProblem />
 
-      {/* One Team. One Number. Three Levers. */}
-      <ThreeLeversSection />
+      <ScaleEngine />
 
       {/* Case Studies & Testimonials */}
       <CaseStudiesSection
@@ -63,11 +42,9 @@ export default function VslPage({ headlineVariant = "default" }: VslPageProps) {
         isCtaVisible={true}
       />
 
-      {/* The Free Growth Audit (What Actually Happens) */}
-      <AuditProcessSection
-        onOpenAudit={handleOpenAudit}
-        isCtaVisible={true}
-      />
+      <ScaleProcess />
+
+      <ScaleFaq />
 
       {/* Inline Cal.com booking calendar */}
       <BookingSection />
@@ -75,12 +52,6 @@ export default function VslPage({ headlineVariant = "default" }: VslPageProps) {
       {/* Footer */}
       <Footer />
 
-      {/* Interactive Modals */}
-      <VideoModal
-        isOpen={isVideoModalOpen}
-        onClose={handleCloseVideo}
-        onOpenAudit={handleOpenAudit}
-      />
     </main>
   );
 }

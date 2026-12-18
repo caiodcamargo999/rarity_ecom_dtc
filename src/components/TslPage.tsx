@@ -1,11 +1,9 @@
 "use client";
 
 import HeaderV2 from "@/components/lp2/HeaderV2";
-import HeroSectionV2 from "@/components/lp2/HeroSectionV2";
+import { ScaleHero, ScaleProblem, ScaleEngine, ScaleProcess, ScaleFaq } from "@/components/scale/ScaleNarrative";
 import RarityAdCarouselV2 from "@/components/lp2/RarityAdCarouselV2";
 import CreativeShowcaseSection from "@/components/CreativeShowcaseSection";
-import GrowthProtocolSectionV2 from "@/components/lp2/GrowthProtocolSectionV2";
-import ServicesGridV2 from "@/components/lp2/ServicesGridV2";
 import ScaleCtaSectionV2 from "@/components/lp2/ScaleCtaSectionV2";
 import BookingSection, { scrollToBooking } from "@/components/BookingSection";
 import { pauseAllVturbVideos } from "@/components/VturbPlayer";
@@ -27,7 +25,11 @@ export default function TslPage({ headlineVariant = "default", lang = "en" }: Ts
       <HeaderV2 onOpenAudit={handleOpenAudit} />
 
       {/* 2. Hero Section (Headline + Painted Brush + Wave BG + Dual Action Buttons + NPS + Badges) */}
-      <HeroSectionV2 onOpenAudit={handleOpenAudit} headlineVariant={headlineVariant} lang={lang} />
+      <ScaleHero onOpenAudit={handleOpenAudit} lang={lang} angle={headlineVariant === "growth-team" ? "team" : "rollercoaster"} />
+
+      <ScaleProblem lang={lang} />
+
+      <ScaleEngine lang={lang} />
 
       {/* 3. Rarity Ad Creative & Campaign Cases Carousel */}
       <RarityAdCarouselV2 onOpenAudit={handleOpenAudit} lang={lang} />
@@ -35,11 +37,9 @@ export default function TslPage({ headlineVariant = "default", lang = "en" }: Ts
       {/* 3.1 Proprietary Creative Studio 3D Showcase */}
       <CreativeShowcaseSection onOpenAudit={handleOpenAudit} lang={lang} />
 
-      {/* 4. The Rarity 4-Step Growth Protocol & Agency Comparison */}
-      <GrowthProtocolSectionV2 onOpenAudit={handleOpenAudit} lang={lang} />
+      <ScaleProcess lang={lang} />
 
-      {/* 5. What We Do (Services Grid with Custom Icons) */}
-      <ServicesGridV2 lang={lang} />
+      <ScaleFaq lang={lang} />
 
       {/* 6. Ready to Scale (CTA Banner + Official Badges) */}
       <ScaleCtaSectionV2 onOpenAudit={handleOpenAudit} lang={lang} />

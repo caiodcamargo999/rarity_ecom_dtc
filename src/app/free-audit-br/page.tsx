@@ -2,13 +2,13 @@ import type { Metadata } from "next";
 import TslPage from "@/components/TslPage";
 
 export const metadata: Metadata = {
-  title: "Chega de “Fase de Aprendizado”: Seu Teto de CAC Calculado Ao Vivo | Rarity Agency",
+  title: "De R$100 mil a R$250 mil por mês. Um time de growth, lucro real. | Rarity Agency",
   description:
-    "Escale o que realmente gera lucro líquido. Ajudamos marcas ambiciosas de e-commerce a romper o platô unindo Meta Ads, Google PMax e mais de 30 testes criativos com IA por mês com foco em margem de contribuição.",
+    "Meta Ads, criativo e rastreamento como um único sistema, medidos por MER e lucro real, não pelo ROAS da plataforma. Para e-commerces faturando R$100 mil a R$200 mil por mês. Valor fixo, auditoria gratuita.",
   openGraph: {
-    title: "Chega de “Fase de Aprendizado”: Seu Teto de CAC Calculado Ao Vivo | Rarity Agency",
+    title: "De R$100 mil a R$250 mil por mês. Um time de growth, lucro real. | Rarity Agency",
     description:
-      "Escale o que realmente gera lucro líquido. Ajudamos marcas ambiciosas de e-commerce a romper o platô unindo Meta Ads, Google PMax e mais de 30 testes criativos com IA por mês com foco em margem de contribuição.",
+      "Meta Ads, criativo e rastreamento como um único sistema, medidos por MER e lucro real, não pelo ROAS da plataforma. Para e-commerces faturando R$100 mil a R$200 mil por mês. Valor fixo, auditoria gratuita.",
     url: "https://ecom.rarityagency.io/free-audit-br",
     siteName: "Rarity Agency",
     locale: "pt_BR",

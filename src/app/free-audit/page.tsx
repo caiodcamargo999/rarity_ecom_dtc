@@ -2,13 +2,13 @@ import type { Metadata } from "next";
 import TslPage from "@/components/TslPage";
 
 export const metadata: Metadata = {
-  title: "Get Off The Ad Performance Rollercoaster | Rarity Agency",
+  title: "From $100K to $250K a Month. One Growth Team. Real Profit. | Rarity Agency",
   description:
-    "Scale what actually drives real profit. We help ambitious DTC brands break through revenue plateaus by aligning Meta Ads, Google PMax, and 30+ monthly AI creative sprints around real contribution margin.",
+    "Meta ads, creative and tracking run as one system, measured against MER and real profit, not platform ROAS. For ecommerce brands doing $100K-$200K a month. Flat fee, free growth audit.",
   openGraph: {
-    title: "Get Off The Ad Performance Rollercoaster | Rarity Agency",
+    title: "From $100K to $250K a Month. One Growth Team. Real Profit. | Rarity Agency",
     description:
-      "Scale what actually drives real profit. We help ambitious DTC brands break through revenue plateaus by aligning Meta Ads, Google PMax, and 30+ monthly AI creative sprints around real contribution margin.",
+      "Meta ads, creative and tracking run as one system, measured against MER and real profit, not platform ROAS. For ecommerce brands doing $100K-$200K a month. Flat fee, free growth audit.",
     url: "https://ecom.rarityagency.io/free-audit",
     siteName: "Rarity Agency",
   },

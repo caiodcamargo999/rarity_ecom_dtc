@@ -377,7 +377,7 @@ export default function AdminAnalyticsDashboard() {
   const [selectedGeoFilter, setSelectedGeoFilter] = useState<"all" | "us" | "international">("us");
 
   // Heatmap interactive controls
-  const [selectedHeatmapPage, setSelectedHeatmapPage] = useState<string>("/growth-team");
+  const [selectedHeatmapPage, setSelectedHeatmapPage] = useState<string>("/free-audit");
   const [heatmapViewMode, setHeatmapViewMode] = useState<"clicks" | "scroll">("clicks");
 
   // Production Real States
@@ -2548,7 +2548,7 @@ export default function AdminAnalyticsDashboard() {
                   {
                     name: "get_landing_pages_performance",
                     label: "Landing Pages Breakdown",
-                    desc: "Métricas página a página (/growth-team, /lp2, etc.): views, cliques no CTA, retenção e leads.",
+                    desc: "Métricas página a página (/free-audit, /free-audit-br): views, cliques no CTA, retenção e leads.",
                     prompt: "Quais são as 2 landing pages com maior taxa de conversão em leads?",
                   },
                   {
@@ -2908,7 +2908,7 @@ export default function AdminAnalyticsDashboard() {
                 <div className="grid grid-cols-1 gap-1.5 text-xs text-zinc-300 font-sans">
                   {[
                     "Funnel, KPIs, pageviews, dwell time and conversion rates",
-                    "Granular Landing Page metrics (/growth-team, /lp2, /free-audit)",
+                    "Granular Landing Page metrics (/free-audit, /free-audit-br)",
                     "Traffic channel attribution (ChatGPT, Meta Ads, Google Ads, Organic)",
                     "Geolocation & US State breakdown (California, Florida, Texas, etc.)",
                     "Active live visitors radar in real time (last 5 minutes)",
