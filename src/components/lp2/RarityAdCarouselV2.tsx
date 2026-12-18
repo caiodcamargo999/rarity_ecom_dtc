@@ -11,7 +11,20 @@ interface RarityAdCarouselV2Props {
   lang?: "en" | "pt";
 }
 
-const adCasesEn = [
+interface AdCase {
+  id: string;
+  channel: string;
+  channelColor: string;
+  tag: string;
+  title: string;
+  image: string;
+  screenshot?: string;
+  stats: { label: string; value: string }[];
+  summary: string;
+  strategy: string[];
+}
+
+const adCasesEn: AdCase[] = [
   {
     id: "meta-1",
     channel: "Meta Ads",
@@ -98,89 +111,93 @@ const adCasesEn = [
   },
 ];
 
-const adCasesPt = [
+const adCasesPt: AdCase[] = [
   {
-    id: "meta-1",
+    id: "br-kona",
     channel: "Meta Ads",
     channelColor: "bg-blue-600/20 border-blue-500/40 text-blue-400",
-    tag: "Meta Ads • Escala de Marca DTC",
-    title: "8.32x de ROAS & Mais de $2.95M em Receita Verificada",
-    image: "/images/cases/meta-ads-case-1.png",
+    tag: "Meta Ads • Kona Beach Tennis",
+    title: "17,30x de ROAS: R$ 24.956 investidos, R$ 431.782 em vendas",
+    image: "/images/cases/br-meta-kona.webp",
+    screenshot: "/images/cases/br-meta-kona.webp",
     stats: [
-      { label: "Receita Total", value: "$2.95M+" },
-      { label: "Investimento", value: "$355k" },
-      { label: "ROAS Médio", value: "8.32x" },
-      { label: "Pedidos", value: "7.641" },
+      { label: "Receita (valor de compra)", value: "R$ 431.782" },
+      { label: "Investimento", value: "R$ 24.956" },
+      { label: "ROAS", value: "17,30x" },
+      { label: "Compras", value: "400" },
     ],
     summary:
-      "Reestruturamos a conta de conjuntos fragmentados para um modelo unificado de público amplo (Broad/Advantage+) com testes criativos de IA. O CAC caiu 34% enquanto o volume de pedidos escalou 4x.",
+      "O foco foi anunciar para um público quente: a Kona tem uma base de fãs muito fiel à marca, então 70% do investimento foi para esse público.",
     strategy: [
-      "Consolidação de verba em campanhas unificadas Advantage+ e Broad",
-      "Produção de mais de 40 variações criativas testando novos ângulos emocionais",
-      "Gestão de investimento focada estritamente em margem de contribuição e MER",
+      "70% do investimento em público fã da marca",
+      "Campanhas principais: Power Five, Catálogo, Experiência Instantânea, Vídeo, Estático e Carrossel",
+      "Custo por compra de R$ 62,39 e R$ 16,06 por finalização iniciada. Fonte: Gerenciador de Anúncios do Meta, valores em R$",
     ],
   },
   {
-    id: "meta-2",
+    id: "br-volcom",
     channel: "Meta Ads",
     channelColor: "bg-purple-600/20 border-purple-500/40 text-purple-400",
-    tag: "Meta Ads • Sprints Criativos Rápidos",
-    title: "17.30x de ROAS com Iteração Criativa Acelerada",
-    image: "/images/cases/meta-ads-case-2.png",
+    tag: "Meta Ads • Volcom",
+    title: "14,55x de ROAS: R$ 250.403 investidos, R$ 3,6 milhões em vendas",
+    image: "/images/cases/br-meta-volcom.webp",
+    screenshot: "/images/cases/br-meta-volcom.webp",
     stats: [
-      { label: "Receita Gerada", value: "$431k+" },
-      { label: "Investimento", value: "$24.9k" },
-      { label: "Pico de ROAS", value: "17.30x" },
-      { label: "Custo / Checkout", value: "$16.06" },
+      { label: "Receita (valor de compra)", value: "R$ 3.645.870" },
+      { label: "Investimento", value: "R$ 250.403" },
+      { label: "ROAS", value: "14,55x" },
+      { label: "Campanhas", value: "393" },
     ],
     summary:
-      "Com nossa esteira proprietária de IA, lançamos 35 variações de hook em 7 dias, isolando 3 criativos vencedores que entregaram um retorno recorde de 17.30x de ROAS.",
+      "A estratégia principal foi trabalhar descontos em regiões específicas, que apresentam maior taxa de conversão.",
     strategy: [
-      "Iteração ágil de vídeos com IA focando em públicos frios de alta intenção",
-      "Separação de campanhas de validação e escala para blindar margens",
-      "Otimização da experiência pós-clique para maximizar finalizações de compra",
+      "Descontos segmentados por regiões de maior conversão",
+      "Campanhas principais: Experiência Instantânea, Vídeo, Estático e Carrossel",
+      "Resultado somado de 393 campanhas. Fonte: Gerenciador de Anúncios do Meta, valores em R$",
     ],
   },
   {
-    id: "google-1",
-    channel: "Google Ads",
-    channelColor: "bg-emerald-600/20 border-emerald-500/40 text-emerald-400",
-    tag: "Google Ads • Escala em Search & PMax",
-    title: "10.86x de ROAS & Mais de $10.7M em Vendas Omnichannel",
-    image: "/images/cases/google-ads-case-1.png",
+    id: "br-hurley",
+    channel: "Meta Ads",
+    channelColor: "bg-sky-600/20 border-sky-500/40 text-sky-400",
+    tag: "Meta Ads • Hurley",
+    title: "8,32x de ROAS: R$ 355.659 investidos, R$ 2,96 milhões em vendas",
+    image: "/images/cases/br-meta-hurley.webp",
+    screenshot: "/images/cases/br-meta-hurley.webp",
     stats: [
-      { label: "Vendas Totais", value: "$10.7M+" },
-      { label: "Investimento", value: "$983k" },
-      { label: "Valor Conv. / Custo", value: "10.86x" },
-      { label: "Impressões", value: "97.1M" },
+      { label: "Receita (valor de compra)", value: "R$ 2.959.895" },
+      { label: "Investimento", value: "R$ 355.659" },
+      { label: "ROAS", value: "8,32x" },
+      { label: "Compras", value: "7.641" },
     ],
     summary:
-      "Capturamos tráfego de busca de alta intenção e escalamos o Performance Max integrado ao Meta Ads. Operar ambos como um único orçamento contra o MER gerou tração contínua.",
+      "A estratégia foi trabalhar todas as etapas do funil, com comunicação específica para cada público, incluindo quem assistiu aos vídeos e quem engajou com o perfil da marca.",
     strategy: [
-      "Clusterização de palavras-chave e negativação agressiva de termos irrelevantes",
-      "Otimização de feed no PMax priorizando margem dos produtos mais vendidos",
-      "Validação de atribuição cruzada com os depósitos líquidos da loja",
+      "Comunicação específica para cada etapa do funil",
+      "Campanhas principais: Power Five, Catálogo, Experiência Instantânea, Vídeo, Estático e Carrossel",
+      "Custo por compra de R$ 46,55. Fonte: Gerenciador de Anúncios do Meta, valores em R$",
     ],
   },
   {
-    id: "google-2",
-    channel: "Google Ads",
-    channelColor: "bg-teal-600/20 border-teal-500/40 text-teal-400",
-    tag: "Google Ads • Aquisição em Alto Volume",
-    title: "9.52x de ROAS & $29.83 de Custo por Aquisição",
-    image: "/images/cases/google-ads-case-2.png",
+    id: "br-labellamafia",
+    channel: "Meta Ads",
+    channelColor: "bg-fuchsia-600/20 border-fuchsia-500/40 text-fuchsia-400",
+    tag: "Meta Ads • Labellamafia",
+    title: "12,41x de ROAS: R$ 160.172 investidos, R$ 1,99 milhão em vendas",
+    image: "/images/cases/br-meta-labellamafia.webp",
+    screenshot: "/images/cases/br-meta-labellamafia.webp",
     stats: [
-      { label: "Volume de Vendas", value: "$989k+" },
-      { label: "Investimento", value: "$104k" },
-      { label: "Custo / Conv.", value: "$29.83" },
-      { label: "Valor / Custo", value: "9.52x" },
+      { label: "Receita (valor de compra)", value: "R$ 1.987.737" },
+      { label: "Investimento", value: "R$ 160.172" },
+      { label: "ROAS", value: "12,41x" },
+      { label: "Campanhas", value: "318" },
     ],
     summary:
-      "Otimizamos a estratégia de lances para kits com alta margem de contribuição, reduzindo o custo por conversão e mantendo o ROAS acima de 9.5x em todos os trimestres.",
+      "A estratégia foi captar públicos frios e convertê-los com remarketing: quem não conhecia a marca trouxe ótimos resultados por causa da oferta.",
     strategy: [
-      "Lances inteligentes com tROAS ajustados ao ciclo de estoque",
-      "Enriquecimento de sinais com listas dos top 5% clientes recorrentes",
-      "Domínio de Shopping em categorias de busca genérica",
+      "Captação de público frio e conversão via remarketing",
+      "Campanhas principais: Power Five, Catálogo, Experiência Instantânea, Vídeo, Estático e Carrossel",
+      "Resultado somado de 318 campanhas. Fonte: Gerenciador de Anúncios do Meta, valores em R$",
     ],
   },
 ];
@@ -282,7 +299,17 @@ export default function RarityAdCarouselV2({ onOpenAudit, lang = "en" }: RarityA
 
               {/* High-Definition Ad & Campaign Dashboard Showcase */}
               <div className="w-full my-6">
-                <DashboardPreview caseId={current.id} />
+                {current.screenshot ? (
+                  <Image
+                    src={current.screenshot}
+                    alt={current.title}
+                    width={1200}
+                    height={500}
+                    className="w-full h-auto rounded-xl border border-white/10"
+                  />
+                ) : (
+                  <DashboardPreview caseId={current.id} />
+                )}
               </div>
 
               {/* Strategy Highlights */}
