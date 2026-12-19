@@ -61,22 +61,6 @@ interface ScaleHeroProps {
 }
 
 export function ScaleHero({ onOpenAudit, lang = "en", videoPlaceholder = false, angle = "bank" }: ScaleHeroProps) {
-  const stats = t(
-    lang,
-    [
-      { b: "Flat fee", s: "Never a percentage of your ad spend" },
-      { b: "100% yours", s: "Ad account, pixel, creatives and customer lists" },
-      { b: "2-4 days", s: "To your free growth audit, in writing" },
-      { b: "US hours", s: "Direct line to the person running your account" },
-    ],
-    [
-      { b: "Valor fixo", s: "Nunca uma porcentagem do seu investimento em anúncios" },
-      { b: "100% seu", s: "Conta de anúncios, pixel, criativos e base de clientes" },
-      { b: "2-4 dias", s: "Para receber sua auditoria gratuita por escrito" },
-      { b: "Horário dos EUA", s: "Linha direta com quem opera a sua conta" },
-    ]
-  );
-
   return (
     <section className="relative pt-16 pb-20 sm:pt-24 sm:pb-28 px-4 sm:px-6 lg:px-8 bg-[#00103A] overflow-hidden text-center">
       <div className="absolute inset-0 bg-[radial-gradient(#ffffff18_1px,transparent_1px)] [background-size:24px_24px] sm:[background-size:32px_32px] pointer-events-none opacity-65 z-0" />
@@ -223,19 +207,6 @@ export function ScaleHero({ onOpenAudit, lang = "en", videoPlaceholder = false, 
           </p>
         </motion.div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.4 }}
-          className="mt-14 pt-8 w-full border-t border-white/10 grid grid-cols-2 lg:grid-cols-4 gap-4"
-        >
-          {stats.map((s) => (
-            <div key={s.b} className="p-4 rounded-2xl bg-white/[0.04] border border-white/10">
-              <div className="text-xl sm:text-2xl font-extrabold text-white">{s.b}</div>
-              <div className="mt-1 text-xs text-white/70 leading-snug">{s.s}</div>
-            </div>
-          ))}
-        </motion.div>
       </div>
     </section>
   );
