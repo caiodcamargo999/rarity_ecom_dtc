@@ -10,10 +10,8 @@
 import { motion } from "framer-motion";
 import {
   ArrowRight,
-  PackageX,
   DatabaseZap,
   Flame,
-  FileWarning,
   SearchCheck,
   Radar,
   Target,
@@ -34,13 +32,16 @@ const t = <T,>(lang: Lang, en: T, pt: T): T => (lang === "pt" ? pt : en);
 const accent =
   "font-serif italic font-normal text-transparent bg-clip-text bg-gradient-to-r from-brand-tealLight via-white to-brand-teal drop-shadow-[0_0_25px_rgba(15,227,179,0.35)]";
 
+const block =
+  "inline-block bg-[#D80064] text-white px-3 -skew-x-6 [&>*]:inline-block";
+
 function SectionHead({ chip, children }: { chip: string; children: React.ReactNode }) {
   return (
     <div className="text-center mb-12 sm:mb-16">
-      <span className="inline-block px-4 py-1.5 rounded-full bg-white/[0.07] border border-white/15 text-brand-teal text-xs font-semibold tracking-wider uppercase">
+      <span className="inline-block px-4 py-1.5 rounded-full bg-white/[0.07] border border-white/15 text-[#FF4D9A] text-xs font-bold tracking-[0.18em] uppercase">
         {chip}
       </span>
-      <h2 className="mt-5 text-3xl sm:text-5xl font-extrabold text-white tracking-tight leading-[1.15]">
+      <h2 className="mt-5 text-3xl sm:text-5xl font-black text-white uppercase tracking-tight leading-[1.2]">
         {children}
       </h2>
     </div>
@@ -220,17 +221,22 @@ export function ScaleProblem({ lang = "en" }: { lang?: Lang }) {
   const cards = t(
     lang,
     [
-      { icon: PackageX, h: "Stock runs out", p: "Scaling spend without a stock plan means the best-performing ad sells out the product it was driving." },
-      { icon: DatabaseZap, h: "Nobody trusts the data", p: "Meta says one number, Shopify says another. Nobody trusts the data enough to push the budget." },
-      { icon: Flame, h: "Ads burn out", p: "The same handful of ads carry the whole account until they fatigue, with nothing ready to replace them." },
-      { icon: FileWarning, h: "Pages go stale", p: "Traffic lands on a page nobody has touched since launch, and every fix waits weeks on a developer." },
+      { icon: DatabaseZap, h: "Meta says 4x. Your bank says otherwise.", p: "Meta reports one ROAS, Shopify another, and your margin tells a third story. You can't scale a number you don't believe, so the budget stays flat." },
+      { icon: Flame, h: "Two ads carry the whole account", p: "When they fatigue, CPA climbs and nothing is ready behind them. You spend weeks guessing what to launch next." },
+      { icon: LineChart, h: "Every extra dollar performs worse", p: "Push the budget up without the right structure and efficiency falls. So you pull back, and the brand sits at the same revenue for another quarter." },
+      { icon: Radar, h: "Everyone is busy. Nobody owns the number.", p: "A freelancer on creative, an agency on media, a developer on the site. Nobody is accountable for the one figure that matters: profit." },
     ],
     [
-      { icon: PackageX, h: "O estoque acaba", p: "Escalar investimento sem plano de estoque faz o melhor anúncio esgotar o produto que ele estava vendendo." },
-      { icon: DatabaseZap, h: "Ninguém confia nos dados", p: "O Meta mostra um número, a Shopify mostra outro. Ninguém confia o bastante para aumentar o orçamento." },
-      { icon: Flame, h: "Os anúncios se desgastam", p: "Meia dúzia de anúncios sustentam a conta inteira até saturar, sem nada pronto para substituí-los." },
-      { icon: FileWarning, h: "As páginas envelhecem", p: "O tráfego cai numa página que ninguém toca desde o lançamento, e cada ajuste espera semanas por um desenvolvedor." },
+      { icon: DatabaseZap, h: "O Meta diz 4x. O seu caixa diz outra coisa.", p: "O Meta reporta um ROAS, a Shopify outro, e a sua margem conta uma terceira história. Você não escala um número em que não confia, então o orçamento fica parado." },
+      { icon: Flame, h: "Dois anúncios sustentam a conta inteira", p: "Quando eles saturam, o CPA sobe e não tem nada pronto atrás. Você passa semanas tentando adivinhar o que lançar em seguida." },
+      { icon: LineChart, h: "Cada real a mais rende menos", p: "Aumentar o orçamento sem a estrutura certa derruba a eficiência. Aí você recua, e a marca fica no mesmo faturamento por mais um trimestre." },
+      { icon: Radar, h: "Todo mundo ocupado. Ninguém responde pelo número.", p: "Um freelancer no criativo, uma agência na mídia, um desenvolvedor no site. Ninguém responde pelo número que importa: o lucro." },
     ]
+  );
+  const close = t(
+    lang,
+    "This is rarely a traffic problem. It is a system problem, and it has a fix.",
+    "Quase nunca é um problema de tráfego. É um problema de sistema, e ele tem solução."
   );
 
   return (
@@ -239,11 +245,11 @@ export function ScaleProblem({ lang = "en" }: { lang?: Lang }) {
         <SectionHead chip={t(lang, "The problem", "O problema")}>
           {lang === "pt" ? (
             <>
-              Por que a maioria das marcas trava <span className={accent}>antes dos R$250 mil por mês</span>
+              Por que a maioria das marcas trava <span className={block}>antes dos R$250 mil por mês</span>
             </>
           ) : (
             <>
-              Why most brands stall <span className={accent}>before $250K a month</span>
+              Why most brands stall <span className={block}>before $250K a month</span>
             </>
           )}
         </SectionHead>
@@ -251,8 +257,8 @@ export function ScaleProblem({ lang = "en" }: { lang?: Lang }) {
           {cards.map((c) => {
             const Icon = c.icon;
             return (
-              <div key={c.h} className="p-6 rounded-2xl bg-white/[0.04] border border-white/10 hover:border-brand-teal/40 transition-colors flex gap-4">
-                <div className="w-11 h-11 shrink-0 rounded-xl bg-brand-teal/15 text-brand-teal flex items-center justify-center">
+              <div key={c.h} className="p-6 rounded-2xl bg-white/[0.04] border border-white/10 border-l-4 border-l-[#D80064] hover:border-[#D80064]/60 transition-colors flex gap-4">
+                <div className="w-11 h-11 shrink-0 rounded-xl bg-[#D80064]/20 text-[#FF4D9A] flex items-center justify-center">
                   <Icon className="w-5 h-5" />
                 </div>
                 <div className="text-left">
@@ -263,6 +269,7 @@ export function ScaleProblem({ lang = "en" }: { lang?: Lang }) {
             );
           })}
         </div>
+        <p className="mt-10 text-center text-lg sm:text-xl font-bold text-white">{close}</p>
       </div>
     </section>
   );
@@ -304,11 +311,11 @@ export function ScaleEngine({ lang = "en" }: { lang?: Lang }) {
         <SectionHead chip={t(lang, "The solution", "A solução")}>
           {lang === "pt" ? (
             <>
-              Nós rodamos todo o <span className={accent}>motor de crescimento</span>
+              Nós rodamos todo o <span className={block}>motor de crescimento</span>
             </>
           ) : (
             <>
-              We run the whole <span className={accent}>growth engine</span>
+              We run the whole <span className={block}>growth engine</span>
             </>
           )}
         </SectionHead>
@@ -318,7 +325,7 @@ export function ScaleEngine({ lang = "en" }: { lang?: Lang }) {
             return (
               <div key={s.h} className="p-6 rounded-2xl bg-white/[0.04] border border-white/10 hover:border-brand-teal/40 transition-colors">
                 <div className="flex items-center justify-between">
-                  <div className="w-11 h-11 rounded-xl bg-brand-teal/15 text-brand-teal flex items-center justify-center">
+                  <div className="w-11 h-11 rounded-xl bg-[#D80064]/20 text-[#FF4D9A] flex items-center justify-center">
                     <Icon className="w-5 h-5" />
                   </div>
                   <span className="font-mono text-xs text-white/40">0{i + 1}</span>
@@ -375,11 +382,11 @@ export function ScaleProcess({ lang = "en" }: { lang?: Lang }) {
         <SectionHead chip={t(lang, "The process", "O processo")}>
           {lang === "pt" ? (
             <>
-              Da aplicação aos <span className={accent}>R$250 mil por mês</span>
+              Da aplicação aos <span className={block}>R$250 mil por mês</span>
             </>
           ) : (
             <>
-              From application to <span className={accent}>$250K a month</span>
+              From application to <span className={block}>$250K a month</span>
             </>
           )}
         </SectionHead>
@@ -432,11 +439,11 @@ export function ScaleFaq({ lang = "en" }: { lang?: Lang }) {
         <SectionHead chip="FAQ">
           {lang === "pt" ? (
             <>
-              Perguntas, <span className={accent}>respostas diretas</span>
+              Perguntas, <span className={block}>respostas diretas</span>
             </>
           ) : (
             <>
-              Questions, <span className={accent}>answered straight</span>
+              Questions, <span className={block}>answered straight</span>
             </>
           )}
         </SectionHead>
