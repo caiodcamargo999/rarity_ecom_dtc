@@ -20,9 +20,8 @@ export interface HeatData {
 }
 
 const PAGES = [
-  { path: "/free-audit", label: "English page (/free-audit)" },
-  { path: "/", label: "English page, root (/)" },
-  { path: "/free-audit-br", label: "Portuguese page (/free-audit-br)" },
+  { path: "/", label: "English page (/)" },
+  { path: "/br", label: "Portuguese page (/br)" },
   { path: "/onboarding", label: "Client Onboarding (/onboarding)" },
 ];
 

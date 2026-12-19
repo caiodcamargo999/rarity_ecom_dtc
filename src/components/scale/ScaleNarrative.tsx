@@ -56,7 +56,7 @@ interface ScaleHeroProps {
   lang?: Lang;
   /** VSL pages: show the video placeholder poster (the player was removed for now). */
   videoPlaceholder?: boolean;
-  /** Headline angle: bank = "Meta says it's working" (VSL /), rollercoaster (TSL /free-audit), team = Growth Team angle. */
+  /** Headline angle: bank = "Meta says it's working" (VSL /), rollercoaster (English page /), team = Growth Team angle. */
   angle?: "bank" | "rollercoaster" | "team";
 }
 

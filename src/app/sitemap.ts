@@ -12,13 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1.0,
     },
     {
-      url: `${baseUrl}/free-audit`,
-      lastModified: currentDate,
-      changeFrequency: "daily",
-      priority: 0.95,
-    },
-    {
-      url: `${baseUrl}/free-audit-br`,
+      url: `${baseUrl}/br`,
       lastModified: currentDate,
       changeFrequency: "weekly",
       priority: 0.9,
